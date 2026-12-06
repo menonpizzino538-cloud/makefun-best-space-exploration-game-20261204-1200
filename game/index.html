@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlight Survey — a space exploration game</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #04060f; height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #dfe9ff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 12px;
+  }
+  #wrap { position: relative; width: 1280px; max-width: 98vw; }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(120, 180, 255, 0.35);
+    border-radius: 12px;
+    background: #050914;
+  }
+  .panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: rgba(3, 6, 16, 0.72);
+    border-radius: 12px;
+    padding: 32px;
+  }
+  .hidden { display: none !important; }
+  h1 {
+    font-size: 54px;
+    letter-spacing: 0.14em;
+    color: #ffd166;
+    text-shadow: 0 0 24px rgba(255, 209, 102, 0.45);
+  }
+  h2 { font-size: 40px; letter-spacing: 0.1em; }
+  h2.win { color: #7ee081; }
+  h2.lose { color: #ff6b6b; }
+  .sub { margin-top: 10px; font-size: 18px; color: #b9c8e8; max-width: 640px; line-height: 1.5; }
+  .controls {
+    margin-top: 22px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #dfe9ff;
+    background: rgba(6, 14, 30, 0.8);
+    border: 1px solid rgba(120, 180, 255, 0.35);
+    border-radius: 10px;
+    padding: 14px 26px;
+    text-align: left;
+  }
+  .controls b { color: #ffd166; }
+  button {
+    margin-top: 26px;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #0a1020;
+    background: #ffd166;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 38px;
+    cursor: pointer;
+  }
+  button:hover { background: #ffdd8a; }
+  button.secondary { background: transparent; color: #dfe9ff; border: 1px solid rgba(120,180,255,0.5); }
+  #tip { margin-top: 18px; font-size: 13px; color: #8fa3c8; }
+  #best { margin-top: 8px; font-size: 13px; color: #8fa3c8; }
+  #shot-label {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    z-index: 5;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #ffd166;
+    background: rgba(0,0,0,0.55);
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+  #foot { margin-top: 10px; font-size: 12px; color: #5f7195; }
+  #foot a { color: #8fa3c8; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="shot-label" class="hidden"></div>
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <div id="title-panel" class="panel">
+    <h1>STARLIGHT SURVEY</h1>
+    <p class="sub">Pilot the survey ship <b>SS Wayfinder</b> across the Sol Prime system.
+      Survey all six planets, mind your fuel and hull, and bring the data home.</p>
+    <div class="controls">
+      <div><b>WASD / arrows</b> — thrust &nbsp;·&nbsp; <b>Shift</b> — boost (burns extra fuel)</div>
+      <div><b>E</b> (hold) or <b>mouse button</b> — survey a nearby planet (fly slow!)</div>
+      <div><b>Click</b> — set an autopilot waypoint &nbsp;·&nbsp; <b>Space</b> — brake</div>
+      <div><b>P</b> — pause &nbsp;·&nbsp; <b>M</b> — mute &nbsp;·&nbsp; <b>R</b> — restart</div>
+      <div>Skim the star to scoop fuel · grab fuel cells · dock at Haven Station to repair</div>
+    </div>
+    <button id="start-btn" type="button">LAUNCH MISSION</button>
+    <div id="tip">Thrust with WASD or arrows. Hold E (or mouse) near a planet to survey it.</div>
+    <div id="best"></div>
+  </div>
+
+  <div id="pause-panel" class="panel hidden">
+    <h2>PAUSED</h2>
+    <p class="sub">The Wayfinder holds position. Take a breath — the planets aren't going anywhere. (They are, actually. Slowly. It's fine.)</p>
+    <button id="resume-btn" type="button">RESUME</button>
+    <button id="restart-btn" type="button" class="secondary">RESTART MISSION</button>
+  </div>
+
+  <div id="end-panel" class="panel hidden">
+    <h2 id="end-title">MISSION COMPLETE</h2>
+    <p class="sub" id="end-text"></p>
+    <button id="again-btn" type="button">FLY AGAIN</button>
+  </div>
+</div>
+<div id="foot">Starlight Survey — an original browser game. No network, no libraries, all art and sound made in code. Built for the make.fun “Make the best space exploration game” bounty.</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
